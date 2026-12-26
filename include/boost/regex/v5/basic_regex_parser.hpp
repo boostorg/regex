@@ -1404,6 +1404,11 @@ bool basic_regex_parser<charT, traits>::parse_set()
          return true;
       case regex_constants::syntax_escape:
          {
+            if(this->flags() & regex_constants::no_escape_in_lists)
+            {
+               parse_set_literal(char_set);
+               break;
+            }
             // 
             // look ahead and see if this is a character class shortcut
             // \d \w \s etc...
