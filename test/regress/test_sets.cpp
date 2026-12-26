@@ -264,6 +264,11 @@ void test_sets2()
    TEST_REGEX_SEARCH("\\s+", perl, "AB   AB", match_default, make_array(2, 5, -2, -2));
    TEST_REGEX_SEARCH("[\\w]+", perl, "AB_   AB", match_default, make_array(0, 3, -2, 6, 8, -2, -2));
    TEST_REGEX_SEARCH("[\\W]+", perl, "AB_   AB", match_default, make_array(3, 6, -2, -2));
+   // With no_escape_in_lists, a backslash and the following letter are separate members.
+   TEST_REGEX_SEARCH("[\\w]", basic, "a\\w", match_default, make_array(1, 2, -2, 2, 3, -2, -2));
+   TEST_REGEX_SEARCH("[\\D]", extended, "a\\D", match_default, make_array(1, 2, -2, 2, 3, -2, -2));
+   TEST_REGEX_SEARCH("[\\s]", perl | no_escape_in_lists, " \\s", match_default, make_array(1, 2, -2, 2, 3, -2, -2));
+   TEST_REGEX_SEARCH("[\\d]", extended & ~no_escape_in_lists, "d4\\", match_default, make_array(1, 2, -2, -2));
    TEST_REGEX_SEARCH("[[:^word:]]+", perl, "AB_   AB", match_default, make_array(3, 6, -2, -2));
    TEST_REGEX_SEARCH("\\W+", perl, "AB_   AB", match_default, make_array(3, 6, -2, -2));
    TEST_REGEX_SEARCH("\\h+", perl, "\v\f\r\n \t\n", match_default, make_array(4, 6, -2, -2));
